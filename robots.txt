@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://containai.ai/sitemap.xml

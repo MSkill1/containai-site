@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>ContainAI blog</title>
+<link>https://containai.ai/blog/</link>
+<atom:link href="https://containai.ai/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Notes on building Zynkbot: what changed, why, and the numbers behind it.</description>
+<language>en</language>
+<item>
+<title>What Zynkbot is, in plain words</title>
+<link>https://containai.ai/blog/what-zynkbot-is/</link>
+<guid>https://containai.ai/blog/what-zynkbot-is/</guid>
+<pubDate>Sun, 15 Nov 2026 12:00:00 +0000</pubDate>
+<description>An AI companion that keeps its memory of you on your own devices, syncs them directly with each other, and runs with a cloud model on your own key or a model on the phone itself.</description>
+</item>
+</channel>
+</rss>

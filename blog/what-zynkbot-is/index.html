@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An AI companion that keeps its memory of you on your own devices, syncs them directly with each other, and runs with a cloud model on your own key or a model on the phone itself.">
+    <meta name="author" content="Matthew Skillman">
+    <link rel="canonical" href="https://containai.ai/blog/what-zynkbot-is/">
+    <link rel="alternate" type="application/rss+xml" title="ContainAI blog" href="https://containai.ai/blog/feed.xml">
+    <title>What Zynkbot is, in plain words | ContainAI</title>
+    <link rel="stylesheet" href="../../zynkbot/zynkbot.css">
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YPcZLzhPUW1c9LTmUFGL_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+    <style>
+      .post { max-width: 760px; margin: 0 auto; padding: 30px 20px 50px; }
+      .post h1 { font-size: 2rem; color: #f8f8f2; margin-bottom: 8px; line-height: 1.25; }
+      .post h2 { font-size: 1.35rem; color: #8be9fd; margin: 34px 0 12px; }
+      .post .date { color: #6272a4; font-size: 0.95rem; margin-bottom: 28px; }
+      .post p { color: #ccd4ec; line-height: 1.7; margin-bottom: 16px; font-size: 1.05rem; }
+      .post ul { color: #ccd4ec; line-height: 1.7; margin: 0 0 16px 22px; }
+      .post a { color: #8be9fd; }
+      .post-list { max-width: 760px; margin: 0 auto; padding: 30px 20px 50px; }
+      .post-list h1 { font-size: 2rem; color: #f8f8f2; margin-bottom: 8px; }
+      .post-list > p { color: #ccd4ec; line-height: 1.7; margin-bottom: 30px; }
+      .post-item { padding: 18px 0; border-top: 1px solid #44475a; }
+      .post-item .date { color: #6272a4; font-size: 0.9rem; }
+      .post-item h2 { font-size: 1.3rem; margin: 4px 0 6px; }
+      .post-item h2 a { color: #8be9fd; text-decoration: none; }
+      .post-item h2 a:hover { color: #50fa7b; }
+      .post-item p { color: #ccd4ec; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="site-nav">
+                <a class="home" href="../../">ContainAI</a><span class="sep">·</span>
+                <a href="../../zynkbot/">Zynkbot</a><span class="sep">·</span>
+                <a href="../../zynkbot/#download">Download</a><span class="sep">·</span>
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a><span class="sep">·</span>
+                <a href="../../blog/">Blog</a><span class="sep">·</span>
+                <a href="../../zynkcluster/">ZynkCluster</a><span class="sep">·</span>
+                <a href="../../sdk/">SDK</a><span class="sep">·</span>
+                <a href="../../foundation/">Foundation</a>
+            </nav>
+            <div class="breadcrumb">
+                <a href="../../">ContainAI</a> / <a href="../">Blog</a> / What Zynkbot is, in plain words
+            </div>
+            <div class="logo">ContainAI</div>
+            <div class="tagline">Notes from building Zynkbot</div>
+        </header>
+
+        <article class="post">
+            <h1>What Zynkbot is, in plain words</h1>
+            <div class="date">15 November 2026 · Matt Skillman</div>
+<p>I have been building Zynkbot for most of two years, and this is the first post on this site about it, so it should say what it is.</p>
+<p>Zynkbot is an AI companion that remembers you. You talk to it the way you talk to any assistant, typed or spoken, and as you go it keeps a memory of what you tell it: the people in your life, what you are dealing with, what you cooked, what you decided. The next time something comes up, it has that context. Every memory is a line you can read, edit or delete in the app. Nothing is hidden in a profile somewhere.</p>
+<p>The part that makes it different is where that memory lives. It lives on your own devices. Your desktop and your phone talk to each other directly over your network, so a memory made on one is on the other a moment later, and no server of mine is in the middle. There is no account. If you want a backup, it is encrypted on your device before it leaves, and it goes to storage you own.</p>
+<h2>Which model answers</h2>
+<p>You choose. Zynkbot can use the big cloud models through your own key, in which case your message goes to that provider under your name and nobody else's. Or it can run a model on the phone itself. Since 0.9.6 the phone downloads Sophro, a 4-billion-parameter model I fine-tuned for Zynkbot's own jobs: reading what you said and deciding what is worth keeping. On a recent phone it answers in a few seconds with the radio off.</p>
+<p>The model is only part of the job anyway. Most of Zynkbot is the work around the model: deciding what a message says about you and what it does not, finding the right memories when you ask something weeks later, noticing when a new fact contradicts an old one and asking you which is true, and keeping all of that in sync across your devices. That is the code I spend my days on, and it is what the posts here will mostly be about.</p>
+<h2>What it is not</h2>
+<p>It is not a service. I do not see your data, and I have built it so that I cannot. The source is public, under a licence that lets anyone read it, use it and check what it does, and the memory system comes with the benchmarks I use to judge it, so a claim like "it stores what you said and nothing more" is a number you can rerun rather than a promise.</p>
+<p>It is in open beta today, version 0.9.6, on Windows, Linux and Android. Version 1.0 is planned for January, with the first version of Elder Mode, a simpler face for the app built for older people and the families who look after them.</p>
+<h2>What this blog is for</h2>
+<p>One post a week on what changed and why, with the numbers when there are numbers. If you try Zynkbot and something is wrong, the <a href="https://github.com/MSkill1/zynkbot/issues">issue tracker</a> is the place, and I read every one.</p>
+<p><a href="../../zynkbot/#download">Download Zynkbot</a> · <a href="https://github.com/MSkill1/zynkbot">The code</a></p>
+        </article>
+
+        <footer>
+            <p><strong>ContainAI</strong> · <a href="../../blog/">Blog</a> · <a href="../../blog/feed.xml">RSS</a></p>
+            <p style="margin-top: 10px;">
+                <a href="../../">ContainAI</a> |
+                <a href="../../zynkbot/">Zynkbot</a> |
+                <a href="../../sdk/">SDK</a> |
+                <a href="../../zynkcluster/">ZynkCluster</a> |
+                <a href="../../foundation/">Foundation</a> |
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a> |
+                <a href="mailto:matt@containai.ai">Contact</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
