@@ -59,7 +59,7 @@
                 with llama.cpp. When running locally, nothing leaves your device. No API call, no
                 network traffic, no external dependency. The inference happens on your CPU or GPU,
                 the memory database is a local SQLite file, and the application itself is a Tauri desktop
-                app with no telemetry or update pings.
+                app with no telemetry; its one outside request is the daily version check described below.
             </p>
 
             <h3>Optional API Use — On Your Terms</h3>
@@ -88,9 +88,15 @@
 
             <h3>No Telemetry. No Analytics. No Tracking.</h3>
             <p>
-                There are no usage analytics, no error reporting services, no version check pings,
-                no "help us improve" data collection. The application does not phone home in any form.
-                You can verify this by inspecting the source code — it's all there under AGPL v3.
+                There are no usage analytics, no error reporting services, no "help us improve"
+                data collection. The one request Zynkbot makes on its own is a once-a-day version
+                check: it reads a small file on containai.ai that names the newest release, so the
+                app can tell you one exists. That request carries the version you run and the
+                platform (Android, Linux or Windows) and nothing else: no identifier, no account,
+                nothing from your memories or conversations. Our web server's ordinary log then
+                shows how many copies of each version are in use, which is all we learn from it.
+                The check has a switch in the app and is off in HIPAA mode. You can verify all of
+                this by inspecting the source code.
             </p>
 
             <h3>The License as a Privacy Guarantee</h3>
