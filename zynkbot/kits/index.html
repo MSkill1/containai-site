@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zynkbot kits: packaged, opt-in uses of Zynkbot's memory. The Grocery kit is free. The Kitchen kit is the first paid kit, a one-time purchase.">
+    <meta name="author" content="Matthew Skillman">
+    <title>Kits | Zynkbot | ContainAI</title>
+    <link rel="stylesheet" href="../zynkbot.css">
+    <style>
+        .kit-card {
+            background: #1e2030;
+            border: 1px solid #44475a;
+            border-radius: 12px;
+            padding: 26px 30px;
+            margin: 28px 0;
+        }
+        .kit-card h3 { margin-top: 0; }
+        .kit-card .kit-note { color: #9aa5c4; font-size: 0.95rem; margin-bottom: 0; }
+        .steps { list-style: decimal; padding-left: 28px; margin-bottom: 22px; }
+        .steps li { font-size: 1.05rem; color: #ccd4ec; margin-bottom: 10px; line-height: 1.75; }
+        .path { color: #f8f8f2; font-weight: 600; white-space: nowrap; }
+        .buy-row { margin: 28px 0 10px; display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
+        .buy-row .small { color: #6272a4; font-size: 0.9rem; }
+    </style>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YPcZLzhPUW1c9LTmUFGL_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="site-nav">
+                <a class="home" href="../../">ContainAI</a><span class="sep">·</span>
+                <a href="../">Zynkbot</a><span class="sep">·</span>
+                <a href="../#download">Download</a><span class="sep">·</span>
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a><span class="sep">·</span>
+                <a href="../../zynkcluster/">ZynkCluster</a><span class="sep">·</span>
+                <a href="../../sdk/">SDK</a><span class="sep">·</span>
+                <a href="../../blog/">Blog</a><span class="sep">·</span><a href="../../foundation/">Foundation</a>
+            </nav>
+            <div class="breadcrumb">
+                <a href="../../">ContainAI</a> / <a href="../">Zynkbot</a> / Kits
+            </div>
+            <div class="logo">Zynkbot</div>
+            <div class="tagline">Privacy-first AI companion with persistent memory and cross-device sync</div>
+        </header>
+
+        <nav class="section-nav">
+            <a href="../why/">Why Zynkbot</a><span class="sep"> · </span>
+            <a href="../memory/">How Memory Works</a><span class="sep"> · </span>
+            <a href="../privacy/">Privacy</a><span class="sep"> · </span>
+            <a href="../models/">Model Independence</a><span class="sep"> · </span>
+            <a href="../safety/">Safety</a><span class="sep"> · </span>
+            <a href="../networking/">Networking</a><span class="sep"> · </span>
+            <a href="../snapins/">Snap-ins</a><span class="sep"> · </span>
+            <a href="./">Kits</a><span class="sep"> · </span>
+            <a href="../#install">Quick Start</a>
+        </nav>
+
+<!-- KITS -->
+        <section id="kits" class="content-section">
+            <h2>Kits</h2>
+            <p>
+                A kit is a packaged, opt-in use of Zynkbot's memory. It is a set of standing
+                instructions, a few questions Zynkbot asks when you turn it on, and a place in
+                memory for what it learns. You switch a kit on in System Controls. Until you do,
+                it does nothing.
+            </p>
+            <p>
+                A kit runs where Zynkbot runs: on your device. Nothing a kit learns leaves it.
+                There is no account and no kit server. What you have in your cupboard stays in
+                your memory database, like everything else Zynkbot knows about you.
+            </p>
+            <p>
+                The <strong>Grocery kit</strong> is free and built in. It keeps a shopping list
+                you can add to by voice or by typing, on any of your devices.
+            </p>
+            <p>
+                The <strong>Kitchen kit</strong> is the first paid kit. It is a one-time purchase,
+                not a subscription. Buying a kit is what keeps the companion itself free for
+                everyone. The kit's text is open source like the rest of the app, so a purchase
+                buys the switch that turns it on and supports the project.
+            </p>
+
+            <div class="kit-card">
+                <h3>The Kitchen kit</h3>
+                <p>
+                    When you turn it on, Zynkbot shows tick lists for your cupboard, your fridge
+                    and your spice rack. Tick what you have. That takes a few minutes once.
+                </p>
+                <p>
+                    From then on it learns what you have from what you buy on the Grocery list,
+                    and from what you say you are out of. "We're out of eggs" is enough.
+                </p>
+                <ul>
+                    <li>Ask "what can I make tonight" and it answers from what you have, within your way of eating.</li>
+                    <li>Missing ingredients for a dish go straight onto the grocery list.</li>
+                    <li>It knows your way of eating (keto, vegetarian, and so on), your allergies and what you refuse to eat, and it cooks around them.</li>
+                    <li>It never comments on your weight.</li>
+                </ul>
+                <p class="kit-note">
+                    The Kitchen kit needs the Grocery kit, which is already in the app.
+                </p>
+            </div>
+
+            <div class="buy-row">
+                <!-- Paste the Stripe Payment Link URL here, in place of STRIPE_PAYMENT_LINK_HERE. -->
+                <a href="STRIPE_PAYMENT_LINK_HERE" class="cta-button">Buy the Kitchen kit</a>
+                <span class="small">One-time purchase. The price is on the next page.</span>
+            </div>
+
+            <h3>How it works after you pay</h3>
+            <ol class="steps">
+                <li>After payment you land on a thanks page with a code. Write it down, or copy it.</li>
+                <li>Open Zynkbot. Go to <span class="path">System Controls</span> &rarr; <span class="path">Kits</span> &rarr; <span class="path">Kitchen</span>.</li>
+                <li>Enter the code. The Kitchen kit switches on and asks its first questions.</li>
+            </ol>
+            <p>
+                The code works on up to five installs, and the unlock syncs to your other
+                devices on its own. To check the code, Zynkbot talks to containai.ai once, and
+                never again. It sends the code and the kit name, nothing else. ContainAI does not
+                learn who you are from it: the purchase record holds no name and no email, only
+                the code and how many times it has been used.
+            </p>
+            <p>
+                Lost the code? Reply to the receipt email with the date of the purchase and we
+                will look it up.
+            </p>
+        </section>
+
+        <div style="text-align: center; padding: 20px 20px 10px;">
+            <a href="../" class="cta-button secondary">&larr; Back to Zynkbot</a>
+            <a href="../#download" class="cta-button">Download Zynkbot</a>
+        </div>
+
+        <footer>
+            <p><strong>Zynkbot</strong> by <a href="../../">ContainAI</a></p>
+            <p style="margin-top: 10px;">
+                <a href="../../">ContainAI</a> |
+                <a href="../../sdk/">SDK</a> |
+                <a href="../../zynkcluster/">ZynkCluster</a> |
+                <a href="../../foundation/">Foundation</a> |
+                <a href="../docs/">Documentation</a> |
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a> |
+                <a href="https://github.com/MSkill1/zynkbot/blob/main/LICENSE">License</a> |
+                <a href="mailto:matt@containai.ai">Contact</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                Copyright &copy; 2024-2026 Matthew Skillman / ContainAI<br>
+                Open Beta v0.9.6 &middot; Windows 10+, Linux (Ubuntu 22.04+, Arch, Fedora), Android
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for buying a Zynkbot kit. Your code and how to enter it.">
+    <meta name="author" content="Matthew Skillman">
+    <title>Thank you | Kits | Zynkbot | ContainAI</title>
+    <link rel="stylesheet" href="../../zynkbot.css">
+    <style>
+        .code-box {
+            background: #1a1d28;
+            border: 1px solid #44475a;
+            border-left: 4px solid #50fa7b;
+            border-radius: 8px;
+            padding: 24px 28px;
+            margin: 28px 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .code-text {
+            font-family: 'Courier New', monospace;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #50fa7b;
+            word-break: break-all;
+            user-select: all;
+        }
+        .copy-button {
+            padding: 10px 22px;
+            background: #44475a;
+            color: #8be9fd;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-button:hover { background: #6272a4; }
+        .waiting { color: #9aa5c4; font-style: italic; }
+        .steps { list-style: decimal; padding-left: 28px; margin-bottom: 22px; }
+        .steps li { font-size: 1.05rem; color: #ccd4ec; margin-bottom: 10px; line-height: 1.75; }
+        .path { color: #f8f8f2; font-weight: 600; white-space: nowrap; }
+        @media (max-width: 600px) { .code-text { font-size: 1.3rem; } }
+    </style>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YPcZLzhPUW1c9LTmUFGL_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="site-nav">
+                <a class="home" href="../../../">ContainAI</a><span class="sep">·</span>
+                <a href="../../">Zynkbot</a><span class="sep">·</span>
+                <a href="../../#download">Download</a><span class="sep">·</span>
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a><span class="sep">·</span>
+                <a href="../../../zynkcluster/">ZynkCluster</a><span class="sep">·</span>
+                <a href="../../../sdk/">SDK</a><span class="sep">·</span>
+                <a href="../../../blog/">Blog</a><span class="sep">·</span><a href="../../../foundation/">Foundation</a>
+            </nav>
+            <div class="breadcrumb">
+                <a href="../../../">ContainAI</a> / <a href="../../">Zynkbot</a> / <a href="../">Kits</a> / Thank you
+            </div>
+            <div class="logo">Zynkbot</div>
+            <div class="tagline">Privacy-first AI companion with persistent memory and cross-device sync</div>
+        </header>
+
+        <section id="thanks" class="content-section">
+            <h2>Thank you</h2>
+            <p>
+                Your purchase keeps Zynkbot free for everyone. Here is your code.
+            </p>
+
+            <div class="code-box">
+                <div class="code-text" id="code"><span class="waiting">Preparing your code&hellip;</span></div>
+                <button class="copy-button" id="copy" type="button" hidden>Copy</button>
+            </div>
+            <p id="status" class="waiting">This usually takes a few seconds.</p>
+
+            <p>
+                <strong>Write the code down.</strong> It is not emailed to you, and this page
+                is the only place it is shown. Your receipt from Stripe has the date of the
+                purchase, which is enough to look the code up again if you lose it.
+            </p>
+
+            <h3>Enter it in Zynkbot</h3>
+            <ol class="steps">
+                <li>Open Zynkbot on any of your devices.</li>
+                <li>Go to <span class="path">System Controls</span> &rarr; <span class="path">Kits</span> &rarr; <span class="path">Kitchen</span>.</li>
+                <li>Enter the code. The kit switches on and asks its first questions.</li>
+            </ol>
+            <p>
+                The code works on up to five installs. The unlock syncs to your other devices on
+                its own, so you only enter it once.
+            </p>
+        </section>
+
+        <div style="text-align: center; padding: 20px 20px 10px;">
+            <a href="../" class="cta-button secondary">&larr; Back to Kits</a>
+            <a href="../../#download" class="cta-button">Download Zynkbot</a>
+        </div>
+
+        <footer>
+            <p><strong>Zynkbot</strong> by <a href="../../../">ContainAI</a></p>
+            <p style="margin-top: 10px;">
+                <a href="../../../">ContainAI</a> |
+                <a href="../../../sdk/">SDK</a> |
+                <a href="../../../zynkcluster/">ZynkCluster</a> |
+                <a href="../../../foundation/">Foundation</a> |
+                <a href="../../docs/">Documentation</a> |
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a> |
+                <a href="https://github.com/MSkill1/zynkbot/blob/main/LICENSE">License</a> |
+                <a href="mailto:matt@containai.ai">Contact</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                Copyright &copy; 2024-2026 Matthew Skillman / ContainAI<br>
+                Open Beta v0.9.6 &middot; Windows 10+, Linux (Ubuntu 22.04+, Arch, Fedora), Android
+            </p>
+        </footer>
+    </div>
+
+    <script>
+    (function () {
+        var CODE_URL = 'https://kits.containai.ai/code';
+        var POLL_MS = 2000;
+        var POLL_LIMIT = 30;   // 30 tries, 2 s apart: 60 s
+        var FALLBACK = 'Your code is still being prepared. Keep this page open, or email the address on your receipt and we will send it to you.';
+
+        var codeEl = document.getElementById('code');
+        var copyEl = document.getElementById('copy');
+        var statusEl = document.getElementById('status');
+
+        function showFallback() {
+            codeEl.innerHTML = '<span class="waiting">Not ready yet</span>';
+            statusEl.textContent = FALLBACK;
+        }
+
+        function showCode(code) {
+            codeEl.textContent = code;
+            statusEl.textContent = '';
+            copyEl.hidden = false;
+            copyEl.addEventListener('click', function () {
+                var done = function () { copyEl.textContent = 'Copied'; setTimeout(function () { copyEl.textContent = 'Copy'; }, 2000); };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).then(done, function () { selectCode(); });
+                } else {
+                    selectCode();
+                }
+            });
+        }
+
+        function selectCode() {
+            var range = document.createRange();
+            range.selectNodeContents(codeEl);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var sessionId = params.get('session_id') || '';
+        if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(sessionId)) {
+            showFallback();
+            return;
+        }
+
+        var tries = 0;
+        function poll() {
+            tries += 1;
+            fetch(CODE_URL + '?session_id=' + encodeURIComponent(sessionId), { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (data && typeof data.code === 'string' && data.code) {
+                        showCode(data.code);
+                    } else if (tries < POLL_LIMIT) {
+                        setTimeout(poll, POLL_MS);
+                    } else {
+                        showFallback();
+                    }
+                })
+                .catch(function () {
+                    if (tries < POLL_LIMIT) setTimeout(poll, POLL_MS); else showFallback();
+                });
+        }
+        poll();
+    })();
+    </script>
+</body>
+</html>
