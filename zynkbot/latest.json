@@ -2,5 +2,7 @@
   "version": "0.9.6",
   "released": "2026-11-03",
   "url": "https://containai.ai/zynkbot/",
-  "note": "Read by Zynkbot's once-a-day version check (version and platform in the query, nothing else). Change version and released when a release is published."
+  "beta": "0.9.7-beta2",
+  "beta_url": "https://github.com/MSkill1/zynkbot/releases/tag/v0.9.7-beta2",
+  "note": "Read by Zynkbot's once-a-day version check (version and platform in the query, nothing else). Change version and released when a release is published. Change beta and beta_url when a beta is published: only a copy that is itself a beta is told about one (from beta 3 on)."
 }
