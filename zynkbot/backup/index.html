@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zynk Backup: a locked copy of your Zynkbot memories on our storage. Only you hold the key. $2.99 a month or $29 a year.">
+    <meta name="author" content="Matthew Skillman">
+    <meta name="robots" content="noindex">
+    <title>Zynk Backup | Zynkbot | ContainAI</title>
+    <link rel="stylesheet" href="../zynkbot.css">
+    <style>
+        .card { background: #1e2030; border: 1px solid #44475a; border-radius: 12px; padding: 26px 30px; margin: 28px 0; }
+        .card h3 { margin-top: 0; }
+        .card label { display: block; color: #ccd4ec; font-size: 1.05rem; margin: 14px 0 6px; }
+        .card input[type=email], .card input[type=text] { width: 100%; max-width: 420px; box-sizing: border-box; padding: 12px 14px; font-size: 1.1rem; border-radius: 8px; border: 1px solid #44475a; background: #282a36; color: #f8f8f2; }
+        .card button { margin-top: 16px; padding: 12px 22px; font-size: 1.05rem; font-weight: 600; border: none; border-radius: 8px; background: #50fa7b; color: #282a36; cursor: pointer; }
+        .card button.plain { background: #44475a; color: #f8f8f2; }
+        .card button:disabled { opacity: 0.6; cursor: default; }
+        .plans { display: flex; gap: 15px; flex-wrap: wrap; }
+        .note { color: #9aa5c4; font-size: 0.95rem; margin-top: 14px; }
+        .said { color: #ffb86c; font-size: 1rem; margin-top: 14px; min-height: 1.4em; }
+        .step[hidden] { display: none; }
+    </style>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-YPcZLzhPUW1c9LTmUFGL_.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="site-nav">
+                <a class="home" href="../../">ContainAI</a><span class="sep">·</span>
+                <a href="../">Zynkbot</a><span class="sep">·</span>
+                <a href="../#download">Download</a><span class="sep">·</span>
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a><span class="sep">·</span>
+                <a href="../../zynkcluster/">ZynkCluster</a><span class="sep">·</span>
+                <a href="../../sdk/">SDK</a><span class="sep">·</span>
+                <a href="../../blog/">Blog</a><span class="sep">·</span><a href="../../foundation/">Foundation</a>
+            </nav>
+            <div class="breadcrumb">
+                <a href="../../">ContainAI</a> / <a href="../">Zynkbot</a> / Zynk Backup
+            </div>
+            <div class="logo">Zynkbot</div>
+            <div class="tagline">Privacy-first AI companion with persistent memory and cross-device sync</div>
+        </header>
+
+        <section id="backup" class="content-section">
+            <h2>Zynk Backup</h2>
+            <p>
+                Zynkbot is free. The memory, the modes and syncing between your devices cost
+                nothing.
+            </p>
+            <p>
+                <strong>Zynk Backup is $2.99 a month or $29 a year.</strong> It keeps a locked
+                copy of your memories on our storage, and only you hold the key. It is also how
+                this project pays its way.
+            </p>
+            <p>
+                If your phone is lost, stolen or broken, or every device you own is gone at once,
+                your Zynkbot is not. Put the app on a new device, sign in, enter your key, and your
+                memories and conversations come back. If you are travelling and want your Zynkbot
+                on another device, or you lose your phone abroad, you can restore it there.
+            </p>
+            <p>
+                Each account has room for 2 gigabytes. A Zynkbot backup is text, not photos or
+                video, so that is a great deal: after four months of daily use my own is under 10
+                megabytes. At that rate 2 gigabytes lasts for decades.
+            </p>
+            <p>
+                I did not build Zynkbot to get rich. I built it because we need an AI companion
+                we can trust, and I do not think we have one today. I want to keep working on it
+                for as long as I can, and to bring in people who can help me and carry it on
+                after me. If Zynkbot is useful to you, this is the best way to help.
+            </p>
+            <p>
+                Zynkbot can run with no internet at all, and that makes it useful where the
+                internet is not: a school in a developing nation with no connection, a clinic a
+                long way from a city. As this project grows, I want part of what it earns to put
+                Zynkbot in those places for free, so children can learn with it and clinics can
+                utilize it. Subscriptions are what will make it possible.
+            </p>
+
+            <h3>Your privacy</h3>
+            <p>
+                Your backup is locked on your own device before any of it leaves, with a key
+                that only you hold. We store the encrypted file. We cannot open it, and nobody
+                who breaks into our storage can either.
+            </p>
+            <p>
+                <strong>Warning: if you lose the key, or forget the passphrase if you chose one,
+                nobody can recover it, not even us.</strong> Write it down and keep it somewhere
+                safe.
+            </p>
+            <p>
+                We keep your email address and whether your subscription is paid. Stripe takes
+                the payment; we never see your card.
+            </p>
+
+            <div class="card" id="signup">
+                <h3>Subscribe, or manage your subscription</h3>
+
+                <div class="step" id="step-email">
+                    <label for="email">Your email address</label>
+                    <input type="email" id="email" autocomplete="email" inputmode="email">
+                    <div><button type="button" id="send">Send me a code</button></div>
+                    <p class="note">We email you an eight-digit code to prove the address is yours. There is no password to make up or remember.</p>
+                </div>
+
+                <div class="step" id="step-code" hidden>
+                    <label for="code">The code from the email</label>
+                    <input type="text" id="code" autocomplete="one-time-code" inputmode="numeric" maxlength="9">
+                    <div>
+                        <button type="button" id="check">Continue</button>
+                        <button type="button" class="plain" id="again">Use another address</button>
+                    </div>
+                    <p class="note">The code works for ten minutes. If it does not arrive, look in your spam folder.</p>
+                </div>
+
+                <div class="step" id="step-plan" hidden>
+                    <p>Choose how to pay. You can cancel at any time.</p>
+                    <div class="plans">
+                        <button type="button" data-plan="monthly">$2.99 a month</button>
+                        <button type="button" data-plan="yearly">$29 a year</button>
+                    </div>
+                    <p class="note">The next page is Stripe's, where you enter your card.</p>
+                </div>
+
+                <div class="step" id="step-have" hidden>
+                    <p id="have-words"></p>
+                    <button type="button" id="manage">Change my card or cancel</button>
+                </div>
+
+                <div class="said" id="said" role="status" aria-live="polite"></div>
+            </div>
+
+            <h3>Help</h3>
+            <p>
+                The price is for storage. It does not include a help desk: there is nobody to
+                call or write to who can fix a device or bring back a key.
+            </p>
+            <p>
+                It is built so that you should not need one. Keep your key, or your passphrase
+                if you chose one, and Backup and Restore work by themselves. Put Zynkbot on any
+                device, sign in with your email address, enter the key, and your memories and
+                conversations come back. The guide inside the app shows each step.
+            </p>
+            <p>
+                For a question about a payment, use the Contact link at the foot of this page.
+            </p>
+
+            <h3>If you stop paying</h3>
+            <p>
+                Nothing new is stored, and you can still restore your last backup for 30 days.
+                Your memories on your own devices are never touched.
+            </p>
+
+            <a href="../" class="cta-button secondary" style="margin: 0 10px 12px 0;">&larr; Back to Zynkbot</a>
+            <a href="../#download" class="cta-button">Download Zynkbot</a>
+        </section>
+
+        <footer>
+            <p><strong>Zynkbot</strong> by <a href="../../">ContainAI</a></p>
+            <p style="margin-top: 10px;">
+                <a href="../../">ContainAI</a> |
+                <a href="../../sdk/">SDK</a> |
+                <a href="../../zynkcluster/">ZynkCluster</a> |
+                <a href="../../foundation/">Foundation</a> |
+                <a href="../docs/">Documentation</a> |
+                <a href="https://github.com/MSkill1/zynkbot">GitHub</a> |
+                <a href="https://github.com/MSkill1/zynkbot/blob/main/LICENSE">License</a> |
+                <a href="mailto:matt@containai.ai">Contact</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                Copyright &copy; 2024-2026 Matthew Skillman / ContainAI
+            </p>
+        </footer>
+    </div>
+
+    <script>
+    // The service's address.
+    const API = 'https://zynk-backup.zynk-backup.workers.dev';
+
+    // The pass lives in this variable and nowhere else: closing the tab forgets it.
+    let pass = null;
+    const $ = (id) => document.getElementById(id);
+    const say = (words) => { $('said').textContent = words || ''; };
+    const show = (step) => { for (const s of ['step-email', 'step-code', 'step-plan', 'step-have']) $(s).hidden = s !== step; };
+    const busy = (on) => { for (const b of document.querySelectorAll('#signup button')) b.disabled = on; };
+
+    async function call(path, body) {
+        let r;
+        try {
+            r = await fetch(API + path, { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, pass ? { authorization: 'Bearer ' + pass } : {}), body: JSON.stringify(body || {}) });
+        } catch (_) { throw new Error('We could not reach the service. Check your connection and try again.'); }
+        let answer = {};
+        try { answer = await r.json(); } catch (_) { /* no words came back */ }
+        if (!r.ok) throw new Error(answer.message || 'That did not work. Please try again in a minute.');
+        return answer;
+    }
+    const during = async (work) => { busy(true); say(''); try { await work(); } catch (e) { say(e.message); } finally { busy(false); } };
+    const day = (seconds) => new Date(seconds * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function signedIn(account) {
+        if (account.can_upload) {
+            $('have-words').textContent = account.status === 'free'
+                ? 'This address has Zynk Backup at no charge. There is nothing to pay.'
+                : 'This address already subscribes' + (account.paid_until ? ', paid until ' + day(account.paid_until) : '') + (account.ends_at_period_end ? ', and it will not renew.' : '.');
+            $('manage').hidden = account.status === 'free';
+            show('step-have');
+        } else {
+            show('step-plan');
+        }
+    }
+
+    $('send').addEventListener('click', () => during(async () => {
+        const email = $('email').value.trim();
+        if (!email.includes('@')) throw new Error('Type your email address first.');
+        await call('/v1/signin/start', { email });
+        show('step-code'); $('code').value = ''; $('code').focus();
+        say('We sent a code to ' + email + '.');
+    }));
+    $('again').addEventListener('click', () => { pass = null; show('step-email'); say(''); });
+    $('check').addEventListener('click', () => during(async () => {
+        const got = await call('/v1/signin/verify', { email: $('email').value.trim(), code: $('code').value });
+        pass = got.token;
+        signedIn(got.account);
+    }));
+    for (const b of document.querySelectorAll('[data-plan]')) {
+        b.addEventListener('click', () => during(async () => { window.location.assign((await call('/v1/checkout', { plan: b.dataset.plan })).url); }));
+    }
+    $('manage').addEventListener('click', () => during(async () => { window.location.assign((await call('/v1/portal')).url); }));
+    $('email').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('send').click(); });
+    $('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('check').click(); });
+    </script>
+</body>
+</html>
