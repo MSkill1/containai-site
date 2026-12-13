@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found - ContainAI</title>
+<script>
+// A link copied from an email can pick up a stray space at its end.
+// If that is all that is wrong with the address, go to the page that was meant.
+try {
+  var asked = decodeURIComponent(location.pathname);
+  var meant = asked.replace(/[\s ​]+$/, '');
+  if (meant !== asked && meant.length > 0) {
+    location.replace(encodeURI(meant) + location.search + location.hash);
+  }
+} catch (e) {}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b0f14;color:#e6edf3;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
+a{color:#6cb6ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>There is no page at this address.</p>
+<p><a href="/">Go to the ContainAI home page</a></p>
+</main>
+</body>
+</html>
