@@ -1,0 +1,6 @@
+# Addresses that do not exist get the not-found page.
+ErrorDocument 404 /404.shtml
+
+# A link copied from an email can end in a stray space. Send it to the page that was meant.
+RewriteEngine On
+RewriteRule ^(.*?)(?:\xC2\xA0|\s)+$ /$1 [R=302,L]
