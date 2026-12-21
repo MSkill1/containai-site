@@ -297,8 +297,8 @@
                 <a href="../../">ContainAI</a> / <a href="../../zynkbot/">Zynkbot</a> / <a href="../">ZynkCluster</a> / Measurements
             </div>
             <div class="logo">ZynkCluster: First Measurements</div>
-            <div class="status-badge">Technical note · 29 October to 2 November 2026</div>
-            <div class="tagline">What happened when a 63 GB model was split across a desktop and a laptop on a home network</div>
+            <div class="status-badge">Technical note · 29 October to 2 November 2026 · repeated 20 December 2026</div>
+            <div class="tagline">What happened when a model too large for one machine was split across a desktop and a laptop on a home network</div>
         </header>
     </div>
 
@@ -307,6 +307,7 @@
         <a href="#setup">Setup</a><span class="sep"> · </span>
         <a href="#wifi-vs-wire">WiFi vs wire</a><span class="sep"> · </span>
         <a href="#capacity">The 63 GB model</a><span class="sep"> · </span>
+        <a href="#repeat">The December repeat</a><span class="sep"> · </span>
         <a href="#prefill">Prompt reading</a><span class="sep"> · </span>
         <a href="#not-shown">What this does not show</a><span class="sep"> · </span>
         <a href="#next">What's next</a>
@@ -322,10 +323,16 @@
         </p>
         <p>
             Three results. First, a 63 GB model (gpt-oss-120b) answered questions while split across the two machines,
-            with the desktop's graphics card deliberately limited to the share a 16 GB card would hold. Neither machine could
-            have run it alone. Decode speed was about five words per second. Second, over WiFi the network dominated the cost;
+            with the desktop's graphics card deliberately limited to the share a 16 GB card would hold. Set up that way, neither
+            machine could hold the model alone. Decode speed was about five tokens per second, roughly four words. Second, over WiFi the network dominated the cost;
             over a direct cable it all but disappeared. Third, the remaining cost is reading the prompt, not writing the answer,
             and llama.cpp's built-in prompt cache removes that cost for a repeated context with no new code.
+        </p>
+        <p>
+            <strong>Repeated on 20 December 2026 with a larger model and the whole graphics card.</strong>
+            A 122-billion-parameter model (Qwen3.5-122B-A10B, a file of 85 GiB) answered across the same desktop and laptop
+            at 3.3 tokens a second, about two words. Loaded whole on the desktop alone, the same model was stopped for lack of memory.
+            The numbers are in <a href="#repeat" style="color:#8be9fd">The December repeat</a>.
         </p>
         <p>
             This is a measurement note, not a product announcement. Each configuration was run once, on one pair of machines.
@@ -353,7 +360,7 @@
                 <tr><td>Links tested</td><td colspan="2">Home WiFi through one access point (139 Mbit/s, 4.2 ms round trip on a good day); then a direct Ethernet cable through a $26 USB adapter on the laptop (2.25 Gbit/s, 0.21 ms round trip).</td></tr>
                 <tr><td>Prompt</td><td colspan="2">The same 117-token prompt and 128-token answer in every timed run, so runs are comparable. A 3,455-token prompt for the long-context tests.</td></tr>
             </table>
-            <p class="note">"Prefill" is the time to read the prompt before the first word of the answer. "Decode" is the time per word of the answer. They are bound by different things and are always reported separately.</p>
+            <p class="note">"Prefill" is the time to read the prompt before the first word of the answer. "Decode" is the time per word of the answer. They are bound by different things and are always reported separately. A "word" in the October and November tables is a token, the unit the program counts; four tokens are about three English words.</p>
         </div>
     </div>
 
@@ -412,6 +419,45 @@
             </p>
         </div>
     </div>
+
+    <hr class="section-divider">
+
+    <section class="content-section" id="repeat">
+        <h2>The December repeat: a model the desktop cannot hold</h2>
+        <p>
+            The November test held the desktop's graphics card to 8 layers. That left a fair question open: would the desktop with its
+            whole card have held that model alone? On 20 December 2026 we repeated the test with the whole 24 GB card and a larger model,
+            Qwen3.5-122B-A10B: 122 billion parameters, 48 layers, a file of 85.22 GiB at 5-bit (Q5_K_M). The same two machines, the same
+            cable, the same stock llama.cpp. Sizes in this section are MiB and GiB of 1024. The desktop has 64,215 MiB of memory and a
+            card with 24,576 MiB; the laptop has 15,551 MiB.
+        </p>
+        <table class="meas-table">
+            <tr><th>Run</th><th class="num">Load</th><th class="num">Read, tokens/s</th><th class="num">Written, tokens/s</th><th class="num">Question to end</th></tr>
+            <tr><td>Desktop alone, all in memory</td><td colspan="4">stopped for lack of memory after 177 s</td></tr>
+            <tr><td>Desktop alone, from disk, cold</td><td class="num">195 s</td><td class="num">1.20</td><td class="num">1.78</td><td class="num">170 s</td></tr>
+            <tr><td>Desktop alone, from disk, warm</td><td class="num">132 s</td><td class="num">1.51</td><td class="num">2.81</td><td class="num">124 s</td></tr>
+            <tr><td>Desktop alone, from disk, warm, the sum</td><td class="num">114 s</td><td class="num">0.79</td><td class="num">1.38</td><td class="num">99 s</td></tr>
+            <tr><td>Desktop and laptop, run 1</td><td class="num">248 s</td><td class="num">17.45</td><td class="num">3.25</td><td class="num">46 s</td></tr>
+            <tr><td>Desktop and laptop, run 2</td><td class="num">250 s</td><td class="num">16.91</td><td class="num">3.29</td><td class="num">46 s</td></tr>
+            <tr><td>Desktop and laptop, the sum</td><td class="num">248 s</td><td class="num">11.37</td><td class="num">3.24</td><td class="num">19 s</td></tr>
+        </table>
+        <p class="note">Every run but the first answered. "Read" is the speed at which the question was read, "written" the speed of the answer. Two questions: a day plan for a family (118 tokens read, 127 written) and a sum (51 read, 48 written). The figures are the program's own lines. Settings, the exact commands and the limits are in <a href="https://github.com/MSkill1/zynkbot/blob/v1/docs/BENCHMARKS.md" style="color:#8be9fd">the project's benchmarks page</a>.</p>
+        <p>
+            <strong>The desktop cannot hold this model in memory.</strong> With the graphics card full, the program needed 65,065 MiB of
+            main memory. The desktop has 64,215 MiB in all. The run was stopped at its memory limit, and the system recorded the
+            out-of-memory stop.
+        </p>
+        <p>
+            <strong>Split across the two machines, the whole model sat in memory and answered.</strong> Three runs, the same speed each
+            time: 3.27 tokens a second. The day plan's answer was 127 tokens and 83 or 84 words, so that is about 2.1 words a second.
+            The card held 22,204 MiB, the laptop 10,710 MiB and the desktop's main memory 54,355 MiB.
+        </p>
+        <p>
+            <strong>The desktop alone can still run the file from disk,</strong> reading it as needed. The day plan then took 124 s from
+            question to end on a warm start, against 46 s for the pair. The sum came out the same on both set-ups, byte for byte.
+        </p>
+        <p class="note">Limits of this repeat: two questions, short answers, a 4,096-token context, one model. The pair takes longer to load than the desktop alone, about 249 s against 132 s for a second start. The main memory this file needs is 850 MiB more than the desktop has, so a more compressed copy of the same model would fit the desktop alone. The laptop was at its limit.</p>
+    </section>
 
     <hr class="section-divider">
 

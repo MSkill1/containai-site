@@ -316,8 +316,9 @@
             them at a usable pace, and graphics cards add speed rather than capability.
         </p>
         <p>
-            <strong>First measurements, November 2026:</strong> with no custom code, a 63 GB model ran
-            split across a desktop and a laptop on a home network, at about five words per second.
+            <strong>Measured in November and December 2026:</strong> with no custom code, a 122-billion-parameter
+            model that the desktop could not hold in memory ran split across a desktop and a laptop joined by one
+            network cable, at about two words per second.
             The numbers, the method and the limits are on the
             <a href="measurements/" style="color:#50fa7b">measurements page</a>.
         </p>
@@ -694,11 +695,11 @@ If router had selected Expert 2 and Expert 3 (both on Device A):
                 <p>Graceful degradation if one device drops</p>
             </div>
             <div class="stat-card">
-                <h4>2-Device Layer Split (direct cable) — measured, Nov 2026</h4>
-                <p>Model: gpt-oss-120b (117B params, 5.1B active), 63 GB — too large for either machine alone</p>
-                <p>Words/sec: <span class="highlight">~5</span> (desktop 62 GB RAM + 16 GB-card-sized GPU share, laptop 16 GB RAM)</p>
-                <p>First word: <span class="highlight">48 s</span> for a short prompt; a repeated context is cached and costs nothing</p>
-                <p>Same split over WiFi: roughly twice the per-word cost</p>
+                <h4>2-Device Layer Split (direct cable) — measured, Dec 2026</h4>
+                <p>Model: Qwen3.5-122B-A10B (122B params), 85 GiB — more than the desktop can hold in memory</p>
+                <p>Tokens/sec: <span class="highlight">~3.3</span>, about 2 words (desktop 64 GB RAM + 24 GB card, laptop 16 GB RAM)</p>
+                <p>A short question: <span class="highlight">46 s</span> from question to the end of a 127-token answer; the desktop alone, reading the file from disk, took 124 s</p>
+                <p>Same kind of split over WiFi, measured in Nov 2026 on a smaller model: roughly twice the per-token cost</p>
             </div>
         </div>
 

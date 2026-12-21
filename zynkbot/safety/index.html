@@ -67,7 +67,7 @@
                 <tbody>
                     <tr>
                         <td class="mode-name">Guardian</td>
-                        <td>Default — most users</td>
+                        <td>Most users who want filtering</td>
                         <td>Balanced filtering. Blocks clearly unsafe content. Reasonable defaults for adult use.</td>
                     </tr>
                     <tr>
@@ -77,7 +77,7 @@
                     </tr>
                     <tr>
                         <td class="mode-name">Sovereign</td>
-                        <td>Informed adult use</td>
+                        <td>Default — informed adult use</td>
                         <td>Warnings shown for sensitive content but not blocked. User makes final call.</td>
                     </tr>
                     <tr>
@@ -95,8 +95,9 @@
             </div>
 
             <p>
-                The safety classifier runs entirely locally — no content is sent to an external
-                moderation service. All modes can be changed at any time through Settings.
+                In Guardian and Sovereign the safety check runs on your device, and no content is sent to an
+                external moderation service. Child mode also sends each message to OpenAI's moderation service.
+                All modes can be changed at any time through Settings.
             </p>
 
             <div class="screenshot-wrap">

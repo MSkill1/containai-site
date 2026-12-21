@@ -382,7 +382,7 @@
                             <div class="module-row-name">Containment Layer</div>
                         </div>
                         <div class="module-row-right">
-                            <p>Configurable safety enforcement that runs entirely on-device. Supports multiple containment profiles — from a permissive general-use mode to a strict child-safe mode, a HIPAA-aligned clinical mode that blocks inappropriate medical advice, and custom profiles for your domain. Screens both inputs and outputs. No moderation API calls, no conversation data sent externally.</p>
+                            <p>Configurable safety enforcement. Supports multiple containment profiles — from a permissive general-use mode to a strict child-safe mode, a HIPAA-aligned clinical mode that blocks inappropriate medical advice, and custom profiles for your domain. Screens both inputs and outputs. The general-use modes run entirely on-device; the child-safe mode also sends each message to OpenAI's moderation service.</p>
                             <p class="use-case"><span>Use for:</span> Any AI app that needs ethical guardrails without outsourcing safety to a third party.</p>
                         </div>
                     </div>
@@ -420,7 +420,7 @@
                             <div class="module-row-name">ZynkSync Protocol</div>
                         </div>
                         <div class="module-row-right">
-                            <p>Local-network peer-to-peer memory synchronization. No cloud required. Devices on the same network discover each other and sync memory systems privately. Conflict resolution built in.</p>
+                            <p>Local-network peer-to-peer memory synchronization. No cloud required. Devices are paired once, with an address and a code, and then sync memory systems privately. Conflict resolution built in.</p>
                             <p class="use-case"><span>Use for:</span> Multi-device personal assistants, household AI tools, offline-first applications.</p>
                         </div>
                     </div>
@@ -476,7 +476,7 @@
                             <div class="module-row-name">API Key Manager</div>
                         </div>
                         <div class="module-row-right">
-                            <p>Encrypted local credential storage for multi-provider API keys. Keys never leave the device. Simple interface for storing, retrieving, and rotating credentials across providers.</p>
+                            <p>Local storage for multi-provider API keys. A key is sent to its own provider, and it travels to your other paired devices and into your encrypted backup. Simple interface for storing, retrieving, and rotating credentials across providers.</p>
                             <p class="use-case"><span>Use for:</span> Any app where users supply their own API keys and security matters.</p>
                         </div>
                     </div>
